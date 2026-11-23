@@ -467,3 +467,9 @@ dialog.lb::backdrop{background:rgba(10,12,10,.96)}
   .top-vid figcaption{left:100px;right:auto;top:50%;bottom:auto;transform:translateY(-50%);width:max-content;max-width:220px;font-size:13px;color:var(--white);text-shadow:0 1px 6px rgba(0,0,0,.8)}
 }
 .find-us{align-items:baseline}
+/* Secondary CTAs read as buttons, not white text (Jereme 11/23): outlined, tappable, 48px tall */
+a.alt{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;margin:12px 12px 0 0;border:1.5px solid currentColor;text-decoration:none;opacity:1;vertical-align:middle}
+a.alt:hover{background:rgba(127,127,127,.15)}
+.top-cta a.alt,.sub-hero a.alt{margin:0;background:rgba(18,22,19,.55);border-color:rgba(255,255,255,.9);color:var(--white);text-shadow:none}
+.sub-hero p a.alt{margin:12px 0 0 12px}
+@media (max-width:860px){a.alt{margin-right:10px}.sub-hero p a.alt{margin:12px 0 0}}

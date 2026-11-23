@@ -230,9 +230,9 @@ def reviews_block(n=6):
     cards = "".join(f'<li><p>&ldquo;{html.escape(t)}&rdquo;</p><span class="mono">{who}{" · " + y if y else ""} · Thumbtack</span></li>' for who, y, t in REVIEWS[:n])
     return (f'<section class="reviews" id="reviews"><header><span class="mono" style="color:var(--turf)">&#9733;&#9733;&#9733;&#9733;&#9733; 5.0 on Thumbtack</span>'
             f'<h2 style="margin-top:18px">What clients <b>say.</b></h2></header><ul>{cards}</ul>'
-            f'<p class="rv-note mono">Earned under our former name, AJ Supply. <a href="{TT_URL}" target="_blank" rel="noopener">See us on Thumbtack &rarr;</a></p></section>')
+            f'<p class="rv-note mono">Earned under our former name, AJ Supply. <a href="{TT_URL}" target="_blank" rel="noopener">See us on Thumbtack &rarr;</a> <a href="{GBP_REVIEW}" target="_blank" rel="noopener">Worked with us? Review us on Google &rarr;</a></p></section>')
 
-FAQ_BLOCK = """<details><summary>How do you price a yard?</summary><p>Most installs run $9 to $15 a square foot, depending on the turf and the site. For your yard, we measure and photograph it on site, review it, then follow up with one exact written price. The estimate is free. Turf comes in 15-foot-wide rolls, so every quote includes a standard allowance for cuts around your yard's shape.</p></details>
+FAQ_BLOCK = """<details><summary>How do you price a yard?</summary><p>Most installs run $9 to $15 a square foot, depending on the turf and the site. For your yard, we measure and photograph it on site, review it, then follow up with one exact written price. The estimate is free. Turf comes in 15-foot-wide rolls, so every quote includes a standard allowance for cuts around your yard's shape. <a href="/guide/how-much-does-artificial-turf-cost-in-southwest-florida/">The full cost breakdown &rarr;</a></p></details>
 <details><summary>How long does an install take?</summary><p>About two days for every 1,000 square feet, depending on the site. Installs are typically scheduled within two weeks, or on your preferred date. New installs start at 1,000 square feet; repairs have no minimum.</p></details>
 <details><summary>How do payments work?</summary><p>30% to put your install on the schedule, 35% on the first day on site, and the last 35% when the job is done and you've walked it with us. We take cash, PayPal, Venmo or card (card payments carry a 3% fee). We don't take Zelle.</p></details>
 <details><summary>Why a concrete border instead of spikes?</summary><p>Spikes driven through a lawn can work loose, hurt bare feet and paws, and tear the turf backing. Gluing the turf edge to a poured concrete border holds it down without anything sticking up, and it lasts longer.</p></details>
@@ -271,7 +271,7 @@ SERVICES = [
           "<details><summary>How fast will it roll?</summary><p>That depends on the turf and how the green is set up, so we don't promise a speed. See the <a href='../guide/how-fast-does-a-turf-putting-green-roll/'>lab-measured speeds and test conditions</a> in the Turf Guide.</p></details>"
           "<details><summary>How do you make sure it putts right?</summary><p>The base is shaped and compacted so the ball rolls true, and we play-test every green before handoff.</p></details>"
           "<details><summary>Where can a green go?</summary><p>Off a lanai, beside a pool, along a canal or tucked into a side yard. Cups and flags go where you want them.</p></details>"
-          "<details><summary>Do you repair or resurface old greens?</summary><p>Yes. See <a href='../turf-repair/'>turf repair</a>: a worn green along a pool deck is on that page, before and after.</p></details>",
+          "<details><summary>Do you repair or resurface old greens?</summary><p>Yes. See <a href='../turf-repair/'>turf repair</a>, and a <a href='../work/marco-island-canal-front-putting-green/'>sun-bleached Marco Island green we rebuilt from the base up</a>.</p></details>",
       sections=[("Built like a <b>green.</b>",
         "<p>A good green is about the base. We shape and compact it so the ball rolls true, then install a short putting surface surrounded by a slightly taller fringe turf, the same way a course frames a green. How fast does a backyard green roll? See the <a href='../guide/how-fast-does-a-turf-putting-green-roll/'>lab-measured speeds and test conditions</a>.</p>"
         "<ul><li><b>Putting surface plus fringe.</b> Two turfs, cut and seamed by hand.</li><li><b>Cups and flags placed where you want them.</b></li><li><b>Fits real yards.</b> Off a lanai, along a canal or tucked into a side yard.</li></ul>"),
@@ -394,7 +394,9 @@ def close(depth):
 </html>'''
 
 # One canonical URL per live profile (Muse 11/10 + 11/17 briefs): feeds schema sameAs AND the footer "Find us on" row.
-PROFILES = [("Yelp", "https://www.yelp.com/biz/aj-turf-fort-myers"), ("Instagram", "https://www.instagram.com/aj.turf"),
+GBP_REVIEW = "https://g.page/r/CeX8xpNCr6nyEBM/review"  # canonical review link (Muse 11/23); resolves to the AJ Turf Maps listing
+PROFILES = [("Google", "https://maps.google.com/?cid=17485699728724655333"),  # GBP approved ~11/20; cid checked live 11/23 = AJ Turf
+            ("Yelp","https://www.yelp.com/biz/aj-turf-fort-myers"), ("Instagram", "https://www.instagram.com/aj.turf"),
             ("Facebook", "https://www.facebook.com/aj.turf"), ("YouTube", "https://www.youtube.com/@AJTurf"),
             ("Houzz", "https://www.houzz.com/pro/jereme-strange"), ("Nextdoor", "https://nextdoor.com/page/aj-turf-fort-myers-fl/"),
             ("Thumbtack", TT_URL), ("Bark", "https://www.bark.com/en/us/company/aj-turf/GRBJeL"),
@@ -430,13 +432,13 @@ def page(path, title, desc, kicker, h1, lede, img, sections, schema_extra, relat
     if photos: secs += pstrip(photos, r)
     # ballpark calculator on the service pages (Muse pass-1 §5); site.js builds it
     ct = {"artificial-turf-installation/": "Lawn", "pet-turf/": "Pet turf", "putting-greens/": "Putting green", "pool-and-paver-turf/": "Pool & pavers", "turf-repair/": "Repair"}.get(path)
-    if ct: secs += f'<section class="calc-sec"><div class="calc" data-type="{ct}"></div></section>'
+    if ct: secs += f'<section class="calc-sec" id="calculator"><div class="calc" data-type="{ct}"></div></section>'
     html = head(title, desc, path, depth, schema, og_title, og_slug) + f'''
 <header class="sub-hero">
   <img src="{r}img/{img}.webp" alt="">
   <div class="in"><span class="mono crumbs"><a href="{r}">AJ Turf</a> / {kicker}</span>
     <h1>{h1}</h1><p class="lede">{lede}</p>
-    <p style="margin-top:28px"><a class="book" href="{BOOK}" target="_blank" rel="noopener">Book a free estimate <span aria-hidden="true">→</span></a></p></div>
+    <p style="margin-top:28px"><a class="book" href="{BOOK}" target="_blank" rel="noopener">Book a free estimate <span aria-hidden="true">→</span></a>{'<a class="alt mono" href="#calculator">Get a ballpark price ↓</a>' if ct else ''}</p></div>
 </header>
 <main>{secs}
 {reviews_block(3)}
@@ -488,8 +490,9 @@ for s in SERVICES:
         vids, h = SERVICE_VIDEOS[s["slug"]]; at = SERVICE_VIDEO_AFTER.get(s["slug"])
         i = next((n + 1 for n, x in enumerate(secs) if isinstance(x, tuple) and x[0] == at), 1)
         secs.insert(i, vblock(vids, "../", h)); PAGE_VIDEOS[path] = vids
-    if s["slug"] == "turf-repair":  # no repair jobs in the catalog yet: point at the work hub by type
-        secs.append(cards([next(p for p in PJ.PROJECTS if p["app"] == a) for a, _, _ in PJ.APPS], "../", "Our work, <b>by type of job.</b>", "Real installs"))
+    if s["slug"] == "turf-repair":  # the one rebuild in the catalog (Sean, Jereme 11/23) first, then the work hub by type
+        rb = next(p for p in PJ.PROJECTS if p["slug"] == "marco-island-canal-front-putting-green")
+        secs.append(cards([rb] + [p for p in (next(p for p in PJ.PROJECTS if p["app"] == a) for a, _, _ in PJ.APPS) if p is not rb], "../", "A rebuild, <b>and our other work.</b>", "Real jobs"))
     page(path, t, desc, s["nav"], s["h1"], s["lede"], s["img"], secs,
          [svc, crumbs([("AJ Turf", ""), (s["title"], path)])] + [vobj(v) for v in vids], rel, ogt, s["slug"], list(s.get("photos", ())) + PC.SERVICE.get(s["slug"], []), s.get("faq", ""))
     urls.append(path)
