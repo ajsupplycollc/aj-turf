@@ -6,6 +6,8 @@ from PIL import Image
 BASE = "https://ajturffl.com/"  # ponytail: swap to the real domain when it exists
 PHONE, PHONE_HREF = "305-762-9901", "+13057629901"
 EMAIL = "ajturffl@gmail.com"
+STREET, LOCALITY, ZIP = "9322 Via San Giovani St", "Fort Myers", "33905"  # Jereme 12/1 for ThomasNet; spelling + ZIP per US Census geocoder
+ADDRESS = f"{STREET}, {LOCALITY}, FL {ZIP}"
 PUBLISH_GUIDE = True   # flip to True when Jereme approves the Turf Guide
 BOOK = "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ2DTv90ZIlO1yxFsxeEcVhJxtTSvLrjRpB3xc9llHbTBaQ1nFWr8KTX7mevE-Gx56R-V1wuX7ax"
 TODAY = datetime.date.today().isoformat()
@@ -387,7 +389,7 @@ def close(depth):
       {QF}</div>
   </div>
 </section>
-<footer class="mono"><span>AJ Turf · Southwest Florida</span><span class="foot-links">{svc}</span><span class="foot-links">{ar}</span><span class="foot-links"><a href="{r}our-work/">Our work</a><a href="{r}videos/">Videos</a><a href="{r}guide/">Turf Guide</a><a href="{r}privacy/">Privacy</a><span>Mon–Sat 9–5</span></span>{FIND_US}{SOCIAL}</footer>
+<footer class="mono"><span>AJ Turf · {ADDRESS} · <a href="tel:{PHONE_HREF}">{PHONE}</a></span><span class="foot-links">{svc}</span><span class="foot-links">{ar}</span><span class="foot-links"><a href="{r}our-work/">Our work</a><a href="{r}videos/">Videos</a><a href="{r}guide/">Turf Guide</a><a href="{r}privacy/">Privacy</a><span>Mon–Sat 9–5</span></span>{FIND_US}{SOCIAL}</footer>
 <script src="{r}site.js?v={ASSET_V}" defer></script>
 <script src="https://ajturf-chat.sam-947.workers.dev/widget.js" defer></script>
 </body>
@@ -407,7 +409,8 @@ PROFILES = [("Google", "https://maps.google.com/?cid=17485699728724655333"),  # 
 FIND_US = '<span class="foot-links find-us"><span>Find us on</span>' + "".join(f'<a href="{u}" target="_blank" rel="me noopener">{n}</a>' for n, u in PROFILES) + "</span>"
 def org():
     return {"@type": "HomeAndConstructionBusiness", "@id": BASE + "#business", "name": "AJ Turf", "url": BASE,
-            "telephone": "+1-" + PHONE, "email": EMAIL, "image": BASE + "img/og/home.jpg", "logo": BASE + "img/mark.svg",
+            "telephone": "+1-" + PHONE, "email": EMAIL,
+            "address": {"@type": "PostalAddress", "streetAddress": STREET, "addressLocality": LOCALITY, "addressRegion": "FL", "postalCode": ZIP, "addressCountry": "US"}, "image": BASE + "img/og/home.jpg", "logo": BASE + "img/mark.svg",
             "areaServed": [{"@type": "City", "name": a + ", FL"} for a in AREAS],
             "openingHours": "Mo-Sa 09:00-17:00", "priceRange": "Free onsite estimate",
             "sameAs": [u for _, u in PROFILES]}
@@ -906,7 +909,7 @@ open("llms.txt", "w", encoding="utf-8").write(f"""# AJ Turf
 - Maintenance: AJ Turf sells no maintenance or cleaning plans. Year one: the 1-year labor warranty covers install-caused issues (infill settling, matted traffic areas, lifting seams or edges). Damage or failures after that go to turf repair.
 - Timeline: about two days per 1,000 square feet. Installs are typically scheduled within two weeks, or on the client's preferred date. New installs start at 1,000 square feet; repairs have no minimum.
 - Hours: Monday to Saturday, 9 to 5.
-- Contact: {PHONE}, {EMAIL}. Book: {BOOK}
+- Contact: {PHONE}, {EMAIL}, {ADDRESS}. Book: {BOOK}
 
 ## Turf knowledge base
 - [Turf Guide]({BASE}guide/): index of every guide, in five sections
